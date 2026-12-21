@@ -1,0 +1,22 @@
+name: Validate skills
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install skills-ref==0.1.1
+      - name: Check each skill
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for dir in skills/*/; do
+            test -f "${dir}SKILL.md" || { echo "Missing ${dir}SKILL.md"; exit 1; }
+            agentskills validate "$dir"
+          done

@@ -1,0 +1,6 @@
+AGENTS.md
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
